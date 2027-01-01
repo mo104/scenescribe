@@ -1,0 +1,12 @@
+.env
+local_settings.json
+local_settings.json.tmp
+tmp_media/
+db.sqlite3
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+staticfiles/
+.pytest_cache/
+*.log

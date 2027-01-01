@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SceneScribe — Video transcript{% endblock %}
+
+{% block content %}
+<h1>SceneScribe</h1>
+<p class="lede">Upload a video, then select Transcribe video (Ctrl+Enter) to get its transcript.</p>
+
+<section id="upload-area" aria-label="Video">
+  <form id="upload-form" method="post" action="{% url 'upload_video' %}" enctype="multipart/form-data" data-max-bytes="{{ max_upload_bytes }}" novalidate>
+    {% csrf_token %}
+    <label for="id_video" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;">Video file</label>
+    <input type="file" name="video" id="id_video" accept="{{ form.video.field.widget.attrs.accept }}" hidden>
+    <div class="actions">
+      <button type="button" id="upload-button" class="button button-secondary">Upload video</button>
+      <button type="button" id="run-button" class="button button-primary" aria-keyshortcuts="Control+Enter" data-sound-enabled="{{ completion_sound_enabled|yesno:'true,false' }}" disabled>Transcribe video</button>
+    </div>
+    <p id="selected-file" class="selected-file" hidden></p>
+    <p id="file-error" class="error" role="alert" hidden></p>
+  </form>
+
+  <div id="upload-progress-block" class="progress-block" hidden>
+    <p id="upload-percent">0%</p>
+    <div id="upload-progressbar" class="progress-track" role="progressbar" aria-label="Video upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-describedby="upload-percent">
+      <div id="upload-progress-fill" class="progress-fill"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="status-heading">
+  <h2 id="status-heading">Status</h2>
+  <div id="status-region" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
+    <p id="status-text">No video selected.</p>
+  </div>
+  <div id="error-region" class="error" role="alert" tabindex="-1" dir="auto" hidden></div>
+</section>
+
+<section id="transcript-section" aria-labelledby="transcript-heading" hidden>
+  <h2 id="transcript-heading" tabindex="-1">Transcript</h2>
+  <div class="actions">
+    <button type="button" id="copy-button" class="button button-secondary">Copy transcript</button>
+    <button type="button" id="save-button" class="button button-secondary">Download Transcript as a TXT file</button>
+    <span id="copy-status" class="action-status" role="status" aria-live="polite"></span>
+  </div>
+  <pre id="transcript-output" class="transcript" tabindex="0" dir="auto"></pre>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/app.js' %}" defer></script>
+{% endblock %}

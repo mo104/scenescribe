@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.600
+Skip to main content.
+
+00:00:02.600 --> 00:00:05.160
+SceneScribe. Settings. Heading level 1, SceneScribe.
+
+00:00:05.160 --> 00:00:08.500
+Upload a video, then select Transcribe video, Control+Enter, to get its transcript.
+
+00:00:08.500 --> 00:00:11.880
+Upload video button. Transcribe video button.
+
+00:00:11.880 --> 00:00:15.000
+Open file name. Video 2.
+
+00:00:15.000 --> 00:00:17.400
+SceneScribe. Control+Enter, Transcribe video.
+
+00:00:17.400 --> 00:00:19.500
+Status: uploading video, 0 percent.
+
+00:00:19.500 --> 00:00:22.680
+Preparing video. Uploading video to Gemini, API key 1 of 5.
+
+00:00:22.680 --> 00:00:26.000
+Waiting for video processing, API key 1 of 5.
+
+00:00:26.000 --> 00:00:30.440
+Analyzing video and audio, API key 1 of 5.
+
+00:00:34.440 --> 00:00:35.440
+Transcript ready.
+
+00:00:35.440 --> 00:00:37.440
+Transcript, heading level 2. Copy transcript.
+
+00:00:37.440 --> 00:00:39.440
+Download Transcript as a TXT file.
+
+00:00:44.440 --> 00:00:46.500
+Open file name.
+
+00:00:46.500 --> 00:00:49.440
+Video 2. Select. Transcribe video.
+
+00:00:49.440 --> 00:00:52.000
+Status: uploading video, 0 percent.
+
+00:00:52.000 --> 00:00:55.440
+Preparing video. Uploading video to Gemini, API key 1 of 5.
+
+00:00:55.440 --> 00:01:00.440
+Waiting for video processing, API key 1 of 5.
+
+00:01:00.440 --> 00:01:04.440
+Analyzing video and audio, API key 1 of 5.
+
+00:01:04.440 --> 00:01:06.440
+Transcript ready.
+
+00:01:06.440 --> 00:01:08.440
+Transcript. Copy transcript.
+
+00:01:08.440 --> 00:01:12.440
+A woman climbs a snowy mountain in a heavy coat.
+
+00:01:12.440 --> 00:01:15.000
+Skip to main content. SceneScribe. Settings.
+
+00:01:15.000 --> 00:01:19.000
+Gemini API key. Protected. Show API key.
+
+00:01:19.000 --> 00:01:23.000
+Gemini model. gemini-2.5-flash.
+
+00:01:23.000 --> 00:01:25.000
+Analysis prompt.
+
+00:01:25.000 --> 00:01:28.800
+Transcribe the spoken English words verbatim, in the order they are spoken.
+
+00:01:28.800 --> 00:01:31.120
+Divide speech into short natural segments with start and end timestamps.
+
+00:01:31.120 --> 00:01:34.160
+Preserve the speaker's exact wording.
+
+00:01:34.160 --> 00:01:37.800
+If a passage cannot be understood, write unintelligible instead of guessing.
+
+00:01:37.800 --> 00:01:41.680
+Play a short tone when processing completes. Checked.
+
+00:01:41.680 --> 00:01:46.640
+Save settings.

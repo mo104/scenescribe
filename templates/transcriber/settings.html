@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Settings — SceneScribe{% endblock %}
+
+{% block content %}
+<h1>Settings</h1>
+
+<form method="post" action="{% url 'settings' %}">
+  {% csrf_token %}
+
+  <div class="field">
+    <label for="{{ form.api_key.id_for_label }}" class="field-label">{{ form.api_key.label }}</label>
+    {{ form.api_key }}
+    <p id="id_api_key_help" class="hint">Separate multiple keys with commas.{% if keys_from_env %} Loaded from .env.{% endif %}</p>
+    {% if form.api_key.errors %}<p id="id_api_key_errors" class="error" role="alert">{% for error in form.api_key.errors %}{{ error }}{% endfor %}</p>{% endif %}
+    <button type="button" id="toggle-key" class="button button-secondary" aria-controls="{{ form.api_key.id_for_label }}" hidden>Show API key</button>
+  </div>
+
+  <div class="field">
+    <label for="{{ form.model.id_for_label }}" class="field-label">{{ form.model.label }}</label>
+    {{ form.model }}
+    {% if form.model.errors %}<p id="id_model_errors" class="error" role="alert">{% for error in form.model.errors %}{{ error }}{% endfor %}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="{{ form.custom_prompt.id_for_label }}" class="field-label">{{ form.custom_prompt.label }}</label>
+    {{ form.custom_prompt }}
+    {% if form.custom_prompt.errors %}<p id="id_custom_prompt_errors" class="error" role="alert">{% for error in form.custom_prompt.errors %}{{ error }}{% endfor %}</p>{% endif %}
+  </div>
+
+  <div class="field field-checkbox">
+    {{ form.completion_sound }}
+    <label for="{{ form.completion_sound.id_for_label }}">{{ form.completion_sound.label }}</label>
+  </div>
+
+  <div class="actions">
+    <button type="submit" name="action" value="save" class="button button-primary">Save settings</button>
+    <button type="submit" name="action" value="restore" class="button button-secondary">Restore default prompt</button>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/settings.js' %}" defer></script>
+{% endblock %}
